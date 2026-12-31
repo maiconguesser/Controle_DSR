@@ -19,8 +19,8 @@ p{margin:0}.sub{color:var(--t2);font-size:14px}
 label{display:grid;gap:4px;font-size:13px;color:var(--t2)}
 select,input,button{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-height:40px}
 button{cursor:pointer}:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
-.emps{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;position:sticky;top:0;z-index:5;background:var(--page);padding:8px 0}
-.emps button{padding:8px 16px;border-radius:20px}.emps button[aria-pressed=true]{background:var(--tx);color:var(--sf);border-color:var(--tx);font-weight:600}.emps+.filtros{margin-top:8px}[hidden]{display:none!important}
+.fx{position:sticky;top:0;z-index:5;background:var(--page);padding:8px 0 10px;margin:12px 0 14px;border-bottom:1px solid var(--ln);display:grid;gap:8px}.emps,.fs{display:flex;flex-wrap:wrap;gap:8px}.fs select{max-width:240px}.fd button{padding:6px 12px!important;min-height:36px;font-size:14px}
+.emps button{padding:8px 16px;border-radius:20px}.emps button[aria-pressed=true]{background:var(--tx);color:var(--sf);border-color:var(--tx);font-weight:600}[hidden]{display:none!important}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:16px;min-width:0}
 .kpis .sub{white-space:pre-line}.kpis .n{font-size:28px;font-weight:650;line-height:1.2}
@@ -38,24 +38,26 @@ th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--ln);white-
 th.l,td.l{text-align:left}th{color:var(--t2);font-weight:600}th button{border:0;background:none;padding:0;min-height:24px;font:inherit;color:inherit}
 tbody tr:hover{background:var(--page)}tfoot td{font-weight:650}
 #tip{position:fixed;pointer-events:none;background:var(--tx);color:var(--sf);padding:6px 10px;border-radius:6px;font-size:13px;max-width:260px;display:none;z-index:9}
-.nota{color:var(--t2);font-size:13px;margin-top:16px;max-width:80ch}html{overflow-anchor:none}body{box-sizing:border-box}section{margin-top:28px;scroll-margin-top:72px}h3{font-size:14px;margin:0;font-weight:600}.grid{align-items:start}.ind{margin:12px 0 0}#mais,#maisg{margin-top:0}.d{text-align:center;padding:8px 5px}
-.fdl{margin-top:12px}.fd{position:static;margin:4px 0 0;padding:0;z-index:auto}.fdl+.filtros{margin-top:16px}.vm{border:0;background:none;padding:0;min-height:28px;font-size:14px;color:inherit;text-decoration:underline}.tq{cursor:pointer}dialog{width:min(860px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);padding:0 16px 16px}dialog::backdrop{background:rgba(0,0,0,.45)}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--sf);padding:12px 0}#dl .ind{margin:0 0 12px}
-@media(max-width:760px){#dm td,#dm th{padding:8px 6px}#dm td:nth-child(2){white-space:normal;min-width:104px}.fd{flex-wrap:nowrap}.emps{flex-wrap:nowrap;overflow-x:auto}.emps button{white-space:nowrap;flex:none}.grid{grid-template-columns:1fr}.filtros label{flex:1 1 140px}.filtros select,.filtros input{width:100%}.col{font-size:10px}}
+.nota{color:var(--t2);font-size:13px;margin-top:16px;max-width:80ch}html{overflow-anchor:none}body{box-sizing:border-box}section{margin-top:28px;scroll-margin-top:calc(var(--fx,150px) + 12px)}h3{font-size:14px;margin:0;font-weight:600}.grid{align-items:start}.ind{margin:12px 0 0}#mais,#maisg{margin-top:0}.d{text-align:center;padding:8px 5px}
+.vm{border:0;background:none;padding:0;min-height:28px;font-size:14px;color:inherit;text-decoration:underline}.tq{cursor:pointer}dialog{width:min(860px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);padding:0 16px 16px}dialog::backdrop{background:rgba(0,0,0,.45)}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--sf);padding:12px 0}#dl .ind{margin:0 0 12px}
+@media(max-width:760px){#dm td,#dm th{padding:8px 6px}#dm td:nth-child(2){white-space:normal;min-width:104px}.fx{gap:6px;padding:6px 0 8px}.emps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.emps::-webkit-scrollbar{display:none}.emps button{white-space:nowrap;flex:none;min-height:36px;padding:6px 12px}.fs{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}.fs select,.fs button{min-width:0;width:100%;padding:6px;font-size:13px;min-height:36px;text-overflow:ellipsis}.grid{grid-template-columns:1fr}.filtros label{flex:1 1 140px}.filtros select,.filtros input{width:100%}.col{font-size:10px}}
+@media(max-height:480px){.fx{position:static}}
 </style>
 </head>
 <body>
 <main>
 <h1>Controle de DSR e digitação dos motoristas</h1>
 <p class="sub" id="base"></p>
+<div class="fx" id="fx">
 <div class="emps" id="emps" role="group" aria-label="Empresa"></div>
-<div class="fdl"><span class="sub">Quantidade de DSR (pode marcar mais de uma)</span><div class="emps fd" id="fd" role="group" aria-label="Quantidade de DSR"></div></div>
-<div class="filtros">
+<div class="emps fd" id="fd" role="group" aria-label="Quantidade de DSR, pode marcar mais de uma"></div>
+<div class="fs">
 <select id="fe" hidden aria-hidden="true"></select>
-<label>Regional<select id="fr"></select></label>
-<label>Núcleo<select id="fn"></select></label>
-<label>Setor<select id="ft"></select></label>
-<button id="limpar" type="button">Limpar filtros</button>
-</div>
+<select id="fr" aria-label="Regional"></select>
+<select id="fn" aria-label="Núcleo"></select>
+<select id="ft" aria-label="Setor"></select>
+<button id="limpar" type="button">Limpar</button>
+</div></div>
 <div class="kpis" id="kpis"></div>
 <p class="sub" style="margin-top:12px">Toque em um dia, barra ou setor para ver as matrículas.</p>
 <section><h2>Digitação por dia</h2><p class="sub">% dos motoristas com o dia lançado no ponto</p><div class="grid"><div class="box"><h3>Fretamento</h3><div id="diasF"></div></div><div class="box"><h3>Rodoviário</h3><div id="diasR"></div></div></div></section>
@@ -66,7 +68,7 @@ tbody tr:hover{background:var(--page)}tfoot td{font-weight:650}
 <p class="sub" id="an" style="margin-top:12px" aria-live="polite"></p><div class="tw"><table id="ta"><thead></thead><tbody></tbody></table></div>
 <p class="nota">Dias com C não entram, porque o motorista está fora de casa. Os casos só entram na contagem depois de alterados no ponto.</p></section>
 <section><h2>Por setor</h2><p class="sub">Do maior para o menor, com a mesma escala nos dois lados</p><div class="filtros ind"><label>Indicador<select id="fi"></select></label></div><div class="grid"><div class="box"><h3>Fretamento</h3><div class="bars" id="setF" style="--w:150px"></div></div><div class="box"><h3>Rodoviário</h3><div class="bars" id="setR" style="--w:150px"></div></div></div><button id="mais" type="button"></button></section>
-<section class="box"><h2>Tabela por setor</h2><p class="sub">Toque no título da coluna para ordenar</p><div class="tw"><table id="tab"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+
 <section><h2>Evolução</h2><p class="sub">Não segue os filtros. O mínimo de DSR passou de 2 para 5 em 28/12.</p><div class="box" style="margin-top:12px"><h3>Fretamento</h3><div class="tw"><table id="evoF"><thead></thead><tbody></tbody></table></div></div><div class="box" style="margin-top:12px"><h3>Rodoviário</h3><div class="tw"><table id="evoR"><thead></thead><tbody></tbody></table></div></div><div class="box" style="margin-top:12px"><h3>Total geral</h3><div class="tw"><table id="evoT"><thead></thead><tbody></tbody></table></div></div><p class="nota">Em 23/12, 1 motorista estava sem serviço no cadastro e entra só no total geral.</p></section>
 <p class="nota">Folga trabalhada é o que falta para o mínimo de DSR de cada motorista e ainda inclui folga não digitada. Quem voltou de férias ou ausência conta só os sábados, domingos e feriados em que estava ativo, por isso as faixas de DSR seguem o que falta. </p>
 </main>
@@ -115,8 +117,9 @@ $('db').oninput=()=>dlista(true);$('dk').onclick=()=>{dq+=200;dlista()};$('dx').
 $('dc').onclick=async()=>{const t=['Matrícula'+(NOM?'\tNome':'')+'\tEmpresa\tServiço\tSetor\tDSR\tMínimo\tFaltam\tDias em branco',...dlista().map(r=>[r.mat,...(NOM?[r.nm]:[]),CFG.curto[r.e],r.s,r.t,r.k,r.p,r.f,bra(r).join(' ')].join('\t'))].join('\n');
  try{await navigator.clipboard.writeText(t);$('dc').textContent='Copiado'}catch(_){const a=el('textarea','',t);$('dl').append(a);a.select();$('dc').textContent=document.execCommand('copy')?'Copiado':'Não foi possível copiar';a.remove()}};
 function abre(b,tit,f){b.classList.add('tq');b.setAttribute('role','button');b.tabIndex=0;b.addEventListener('click',()=>ver(tit,f));b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();ver(tit,f)}})}
+new ResizeObserver(()=>document.documentElement.style.setProperty('--fx',$('fx').offsetHeight+'px')).observe($('fx'));
 function chips(){const B=MAT0.filter(r=>['fe','fr','fn','ft'].every((i,j)=>!$(i).value||r['egnt'[j]]==$(i).value));
- $('fd').replaceChildren(...[-1,...Array(CFG.par+1).keys()].map(i=>{const b=el('button','',i<0?'Todos':(i?CFG.par-i:CFG.par+' ou mais')+' ('+nf.format(B.filter(r=>r.f==i).length)+')');b.type='button';b.setAttribute('aria-pressed',i<0?!DS.size:DS.has(i));b.onclick=()=>{if(i<0)DS.clear();else DS.has(i)?DS.delete(i):DS.add(i);desenha();$('fd').children[i+1].focus({preventScroll:true})};return b}))}
+ $('fd').replaceChildren(...[-1,...Array(CFG.par+1).keys()].map(i=>{const b=el('button','',i<0?'Todos os DSR':(i?CFG.par-i:CFG.par+' ou mais')+' DSR ('+nf.format(B.filter(r=>r.f==i).length)+')');b.type='button';b.setAttribute('aria-pressed',i<0?!DS.size:DS.has(i));b.onclick=()=>{if(i<0)DS.clear();else DS.has(i)?DS.delete(i):DS.add(i);desenha();$('fd').children[i+1].focus({preventScroll:true})};return b}))}
 let ult=null;const alt={};
 function desenha(){
  const cab=()=>[...document.querySelectorAll('main section h2, main section h3')].filter(h=>h.getClientRects().length);
@@ -128,7 +131,7 @@ function desenha(){
  if(!a){ult=null;return}
  let y=a.getBoundingClientRect().top+scrollY-t;
  const cx=(a.closest('.box')||a.closest('section')).getBoundingClientRect().bottom+scrollY;
- if(cx-y<160)y=a.getBoundingClientRect().top+scrollY-90;
+ const hx=$('fx').offsetHeight;if(cx-y<hx+100)y=a.getBoundingClientRect().top+scrollY-hx-16;
  y=Math.max(0,Math.round(y));
  if(document.documentElement.scrollHeight<y+innerHeight)document.body.style.minHeight=y+innerHeight+'px';
  scrollTo(0,y);ult={a,t,y:scrollY};
@@ -138,7 +141,7 @@ function pinta(){
  const e=$('fe').value;
  document.querySelectorAll('#emps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e==e));
  let L=DADOS.filter(r=>!e||r.e==e);
- for(const [i,k,n] of[['fr','g','Todas'],['fn','n','Todos'],['ft','t','Todos']]){ops($(i),uni(L.map(r=>r[k])),n);const v=$(i).value;if(v)L=L.filter(r=>r[k]==v)}
+ for(const [i,k,n] of[['fr','g','Regional'],['fn','n','Núcleo'],['ft','t','Setor']]){ops($(i),uni(L.map(r=>r[k])),n);const v=$(i).value;if(v)L=L.filter(r=>r[k]==v)}
  const z=agrega(L);chips();
  const F=L.filter(r=>r.s=='FRETAMENTO'),R=L.filter(r=>r.s!='FRETAMENTO'),zf=agrega(F),zr=agrega(R);
  const duo=(f)=>'Fret. '+f(zf)+'\nRod. '+f(zr),dp=f=>duo(q=>nf.format(f(q))+(q.m?' ('+pc(f(q),q.m)+')':''));
